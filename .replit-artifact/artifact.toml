@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "SMAI"
+version = "1.0.0"
+id = "artifacts/smai-landing"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21145
+
+[services.development]
+run = "pnpm --filter @workspace/smai-landing run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/smai-landing", "run", "build" ]
+publicDir = "artifacts/smai-landing/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21145"
+BASE_PATH = "/"
